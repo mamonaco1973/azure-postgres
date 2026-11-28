@@ -40,7 +40,7 @@ PGPASSWORD=$PGPASSWORD psql -h $PGENDPOINT -U postgres -d pagila -f pagila-data.
 # INSTALL AND CONFIGURE PGWEB
 # -----------------------------
 # Download pgweb release (PostgreSQL web UI tool)
-wget https://github.com/sosedoff/pgweb/releases/download/v0.11.12/pgweb_linux_amd64.zip
+wget https://github.com/sosedoff/pgweb/releases/download/v0.17.0/pgweb_linux_amd64.zip
 
 # Extract the binary
 unzip pgweb_linux_amd64.zip

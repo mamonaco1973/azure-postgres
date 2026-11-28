@@ -25,10 +25,9 @@ resource "azurerm_private_dns_zone" "postgres_private_dns" {
 #     PostgreSQL private endpoint hostname.
 # =================================================================================
 resource "azurerm_private_dns_zone_virtual_network_link" "postgres_dns_link" {
-  name                  = "postgres-dns-link"
-  resource_group_name   = azurerm_resource_group.project_rg.name
-  private_dns_zone_name = azurerm_private_dns_zone.postgres_private_dns.name
-  virtual_network_id    = azurerm_virtual_network.project_vnet.id
+  name                = "postgres-dns-link"
+  private_dns_zone_id = azurerm_private_dns_zone.postgres_private_dns.id
+  virtual_network_id  = azurerm_virtual_network.project_vnet.id
 }
 
 # =================================================================================
@@ -49,7 +48,7 @@ resource "azurerm_postgresql_flexible_server" "postgres_instance" {
   resource_group_name = azurerm_resource_group.project_rg.name
   location            = azurerm_resource_group.project_rg.location
 
-  version                = "15"
+  version                = "18"
   administrator_login    = "postgres"
   administrator_password = random_password.postgres_password.result
 

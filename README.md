@@ -10,16 +10,16 @@ public IP gives you a browser client for it.
 
 | Piece | Where | Role |
 |---|---|---|
-| **PostgreSQL Flexible Server** | `postgres-subnet` (delegated) | `postgres-instance-<suffix>`, PostgreSQL 15, `B_Standard_B1ms`, 32 GB, 7-day backups, zone 1; VNet-integrated, public access disabled |
+| **PostgreSQL Flexible Server** | `postgres-subnet` (delegated) | `postgres-instance-<suffix>`, PostgreSQL 18, `B_Standard_B1ms`, 32 GB, 7-day backups, zone 1; VNet-integrated, public access disabled |
 | **Private DNS zone** | linked to `postgres-vnet` | `privatelink.postgres.database.azure.com`, so the server's name resolves to its private IP |
-| **pgweb-vm** | `vm-subnet`, public IP | Ubuntu 24.04, `Standard_B1s`; loads Pagila, then serves pgweb 0.11.12 on port 80 |
+| **pgweb-vm** | `vm-subnet`, public IP | Ubuntu 26.04, `Standard_B1s`; loads Pagila, then serves pgweb 0.17.0 on port 80 |
 | **Key Vault** | `postgres-rg` | `creds-kv-<suffix>`: `postgres-credentials` (database admin) and `vm-credentials` (VM login) |
 
 ## Architecture
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="architecture-dark.svg">
-  <img alt="A browser reaches pgweb-vm, an Ubuntu 24.04 VM with a public IP, over HTTP. At boot the VM clones this repository for the Pagila scripts and downloads pgweb from GitHub, loads Pagila into the PostgreSQL Flexible Server and serves pgweb, which connects to the server on port 5432 over TLS. The server has no public endpoint: it sits in a delegated subnet and its name resolves through a private DNS zone linked to the VNet. The passwords are in Key Vault." src="architecture-light.svg">
+  <img alt="A browser reaches pgweb-vm, an Ubuntu 26.04 VM with a public IP, over HTTP. At boot the VM clones this repository for the Pagila scripts and downloads pgweb from GitHub, loads Pagila into the PostgreSQL Flexible Server and serves pgweb, which connects to the server on port 5432 over TLS. The server has no public endpoint: it sits in a delegated subnet and its name resolves through a private DNS zone linked to the VNet. The passwords are in Key Vault." src="architecture-light.svg">
 </picture>
 
 Regenerate with `python3 make_diagram.py`.
@@ -39,7 +39,7 @@ Regenerate with `python3 make_diagram.py`.
    and the `sysadmin` VM login.
 2. The VM installs the PostgreSQL client, clones this repository, and loads
    Pagila with `psql`. Output is in `/tmp/db_load.log`.
-3. It downloads pgweb 0.11.12 from GitHub and runs it as a systemd service on
+3. It downloads pgweb 0.17.0 from GitHub and runs it as a systemd service on
    port 80. pgweb starts without a connection; you enter one when you open it.
 
 ## Network security

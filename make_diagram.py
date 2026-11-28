@@ -110,17 +110,17 @@ def gutter_y(r):
 # id: (x, y, colour key, icon, title, subtitle[, "dashed"])
 NODES.update({
     "dl":       (COL[0], ROW[0], "navy", "file", "GitHub",
-                 "Pagila scripts, pgweb 0.11.12"),
+                 "Pagila scripts, pgweb 0.17.0"),
     "client":   (COL[1], ROW[0], "navy", "globe", "Browser",
                  "from the internet"),
     "vault":    (COL[2], ROW[0], "store", "key", "Key Vault",
                  "postgres-credentials, vm-credentials"),
     "vm":       (COL[1], ROW[1], "amber", "monitor", "pgweb-vm",
-                 "Ubuntu 24.04, B1s, vm-subnet, public IP"),
+                 "Ubuntu 26.04, B1s, vm-subnet, public IP"),
     "dns":      (COL[0], ROW[2], "navy", "network", "Private DNS zone",
                  "privatelink.postgres.database.azure.com"),
     "srv":      (COL[1], ROW[2], "purple", "database", "PostgreSQL Flexible Server",
-                 "15, B1ms, delegated postgres-subnet"),
+                 "18, B1ms, delegated postgres-subnet"),
 })
 
 dl, cli, kv = _r("dl"), _r("client"), _r("vault")
@@ -141,7 +141,7 @@ EDGES = {
                  "PostgreSQL :5432 (TLS)", vm[4] + 14, gutter_y(1) + 6, "start"),
 }
 
-ALT = ("A browser reaches pgweb-vm, an Ubuntu 24.04 VM with a public IP, over HTTP. At boot the VM clones this repository for the Pagila scripts and downloads pgweb from GitHub, loads Pagila into the PostgreSQL Flexible Server and serves pgweb, which connects to the server on port 5432 over TLS. The server has no public endpoint: it sits in a delegated subnet and its name resolves through a private DNS zone linked to the VNet. The passwords are in Key Vault.")
+ALT = ("A browser reaches pgweb-vm, an Ubuntu 26.04 VM with a public IP, over HTTP. At boot the VM clones this repository for the Pagila scripts and downloads pgweb from GitHub, loads Pagila into the PostgreSQL Flexible Server and serves pgweb, which connects to the server on port 5432 over TLS. The server has no public endpoint: it sits in a delegated subnet and its name resolves through a private DNS zone linked to the VNet. The passwords are in Key Vault.")
 
 # ------------------------------------------------------------------------------
 # Rendering
