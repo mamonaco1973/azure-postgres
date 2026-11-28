@@ -119,9 +119,9 @@ VM_PASSWORD="${VM_PASSWORD:-$(lookup_hint vm-credentials)}"
 # The NOTE lines mirror pgweb's sign-in form, top to bottom.
 # ===============================================================================
 echo ""
-echo "==============================================================================="
-echo " azure-postgres - Validation Output"
-echo "==============================================================================="
+echo "========================================================================="
+echo "BUILD VALIDATION RESULTS"
+echo "========================================================================="
 echo ""
 printf "%-24s %s\n" "NOTE: pgweb URL:"   "${PGWEB_URL}"
 echo ""

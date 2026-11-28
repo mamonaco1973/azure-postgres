@@ -80,31 +80,32 @@ Everything deploys to Central US. `apply.sh` ends by running `validate.sh`,
 which waits for pgweb to answer (up to 15 minutes) and prints:
 
 ```
-===============================================================================
+=========================================================================
 BUILD VALIDATION RESULTS
-===============================================================================
-pgweb URL:
-  http://pgweb-a1b2.centralus.cloudapp.azure.com/
+=========================================================================
 
-PostgreSQL Flexible Server Endpoint:
-  postgres-instance-a1b2.postgres.database.azure.com
-===============================================================================
+NOTE: pgweb URL:         http://pgweb-a1b2.centralus.cloudapp.azure.com/
+
+NOTE: Host:              postgres-instance-a1b2.postgres.database.azure.com
+NOTE: Port:              5432
+NOTE: Database:          pagila
+NOTE: Username:          postgres
+NOTE: Password:          <from Key Vault postgres-credentials>
+NOTE: SSL mode:          require
+
+NOTE: VM SSH:            ssh sysadmin@pgweb-a1b2.centralus.cloudapp.azure.com
+NOTE: VM password:       <from Key Vault vm-credentials>
 ```
+
+The passwords are read back from Key Vault. Without the Secrets Officer
+role that `apply.sh` grants, `validate.sh` prints the `az keyvault` command
+to fetch each one instead.
 
 ## Try it
 
-1. Get the database password from Key Vault:
-
-   ```bash
-   vault=$(az keyvault list -g postgres-rg --query "[0].name" -o tsv)
-   az keyvault secret show --vault-name "$vault" --name postgres-credentials \
-     --query value -o tsv | jq -r .password
-   ```
-
-2. Open the pgweb URL and connect with the server endpoint from
-   `validate.sh`, user `postgres`, that password, database `pagila`, and SSL
-   mode `require`.
-3. Run the sample queries from the **Query** tab (`01-postgres/data/`):
+1. Open the pgweb URL and fill in its sign-in form with the Host, Database,
+   Username, Password and SSL mode that `validate.sh` printed.
+2. Run the sample queries from the **Query** tab (`01-postgres/data/`):
 
    ```sql
    SELECT
